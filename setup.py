@@ -20,6 +20,7 @@ setup(
     
     description='Powerful and easy AJAX framework for django applications.',
     long_description=README,
+    long_description_content_type='text/x-rst',
     
     # The project's main homepage.
     url='https://github.com/yceruto/django-ajax',

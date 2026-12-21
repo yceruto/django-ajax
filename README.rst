@@ -154,7 +154,9 @@ The JSON response:
 
 .. code:: javascript
 
-    {"status": 500, "statusText": "INTERNAL SERVER ERROR", "content": "integer division or modulo by zero"}
+    {"status": 500, "statusText": "INTERNAL SERVER ERROR", "content": "An error occured while processing an AJAX request."}
+
+With ``DEBUG = True``, the ``content`` item contains the traceback of the exception.
 
 
 AJAXMiddleware
