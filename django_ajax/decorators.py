@@ -1,9 +1,7 @@
 """
 Decorators
 """
-from __future__ import unicode_literals
-
-from functools import wraps, WRAPPER_ASSIGNMENTS
+from functools import wraps
 
 from django.http import HttpResponseBadRequest
 
@@ -56,7 +54,7 @@ def ajax(function=None, mandatory=True, **ajax_kwargs):
 
     """
     def decorator(func):
-        @wraps(func, assigned=WRAPPER_ASSIGNMENTS)
+        @wraps(func)
         def inner(request, *args, **kwargs):
             if mandatory and not request.headers.get('x-requested-with') == 'XMLHttpRequest':
                 return HttpResponseBadRequest()

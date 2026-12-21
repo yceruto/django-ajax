@@ -1,12 +1,10 @@
 """
 Mixin Response
 """
-from __future__ import unicode_literals
-
 from django_ajax.decorators import ajax
 
 
-class AJAXMixin(object):
+class AJAXMixin:
 
     """
     AJAX Mixin Class
@@ -22,4 +20,4 @@ class AJAXMixin(object):
         if self.json_encoder:
             ajax_kwargs['cls'] = self.json_encoder
 
-        return ajax(**ajax_kwargs)(super(AJAXMixin, self).dispatch)(request, *args, **kwargs)
+        return ajax(**ajax_kwargs)(super().dispatch)(request, *args, **kwargs)

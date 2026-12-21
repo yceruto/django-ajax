@@ -1,13 +1,11 @@
 """
 Init
 """
-from __future__ import unicode_literals
-
 import datetime
 import os
 import subprocess
 
-VERSION = (3, 3, 0, 'final', 0)
+VERSION = (4, 0, 0, 'final', 0)
 
 
 def get_version(version=None):
@@ -57,7 +55,7 @@ def get_git_changeset():
     timestamp = git_log.communicate()[0]
 
     try:
-        timestamp = datetime.datetime.utcfromtimestamp(int(timestamp))
+        timestamp = datetime.datetime.fromtimestamp(int(timestamp), tz=datetime.timezone.utc)
     except ValueError:
         return None
 

@@ -4,9 +4,9 @@ django-ajax
 
 Fast and easy AJAX libraries for django applications.
 
-.. image:: https://api.travis-ci.com/yceruto/django-ajax.svg?branch=master
-    :alt: Master Build Status
-    :target: https://travis-ci.com/github/yceruto/django-ajax
+.. image:: https://github.com/yceruto/django-ajax/actions/workflows/tests.yml/badge.svg?branch=main
+    :alt: Tests Status
+    :target: https://github.com/yceruto/django-ajax/actions/workflows/tests.yml
     
 .. image:: https://img.shields.io/pypi/v/djangoajax.svg
     :alt: PYPI Package
@@ -23,15 +23,15 @@ Fast and easy AJAX libraries for django applications.
 Requirements
 ------------
 
-``3.x``
+``4.x``
+
+* `python`_ >=3.11
+* `django`_ >=5.2
+
+``3.x`` (not maintained)
 
 * `python`_ >=3.5
 * `django`_ >=2.0
-
-``2.x``
-
-* `python`_ >=2.7
-* `django`_ >=1.7,<2.0
 
 .. _`python`: http://www.python.org/
 .. _`django`: https://djangoproject.com
@@ -52,13 +52,13 @@ Through Github:
 
 .. code:: sh
 
-    pip install -e git://github.com/yceruto/django-ajax#egg=djangoajax
+    $ pip install git+https://github.com/yceruto/django-ajax
 
-or simply with:
+or from a local copy of the source code:
 
 .. code:: sh
 
-    $ python setup.py install
+    $ pip install .
 
 2- Add ``'django_ajax'`` into the ``INSTALLED_APPS`` list.
 
@@ -162,7 +162,7 @@ AJAXMiddleware
 
 If you are using AJAX at all times in your project, we suggest you activate the AJAXMiddleware described below.
 
-Add ``django_ajax.middleware.AJAXMiddleware`` to the ``MIDDLEWARE_CLASSES`` list in ``settings.py`` and all your responses will be converted to JSON whereas the request was made via AJAX, otherwise it will return a normal HttpResponse.
+Add ``django_ajax.middleware.AJAXMiddleware`` to the ``MIDDLEWARE`` list in ``settings.py`` and all your responses will be converted to JSON whereas the request was made via AJAX, otherwise it will return a normal HttpResponse.
 
 .. caution:: If this middleware is activated you cannot use the ``@ajax`` decorator. That will cause double JSON conversion.
 
