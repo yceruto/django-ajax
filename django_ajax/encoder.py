@@ -1,8 +1,6 @@
 """
 Utils
 """
-from __future__ import unicode_literals
-
 import json
 from datetime import date
 from django.http.response import HttpResponseRedirectBase, HttpResponse
@@ -12,7 +10,7 @@ from django.db.models.base import ModelBase
 from decimal import Decimal
 
 
-class LazyJSONEncoderMixin(object):
+class LazyJSONEncoderMixin:
     """
     A JSONEncoder subclass that handle querysets and models objects.
     Add how handle your type of object here to use when dump json
@@ -48,7 +46,7 @@ class LazyJSONEncoderMixin(object):
         if isinstance(obj, date):
             return obj.isoformat()
 
-        return super(LazyJSONEncoderMixin, self).default(obj)
+        return super().default(obj)
 
 
 class LazyJSONEncoder(LazyJSONEncoderMixin, json.JSONEncoder):

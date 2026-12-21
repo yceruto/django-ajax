@@ -1,8 +1,6 @@
 """
 Middleware
 """
-from __future__ import unicode_literals
-
 from django_ajax.shortcuts import render_to_json
 from django.utils.deprecation import MiddlewareMixin
 

@@ -1,0 +1,47 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python }} / Django ${{ matrix.django }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14', '3.15']
+        django: ['5.2', '6.0', '6.1']
+        exclude:
+          # Django 6.0 and 6.1 need Python 3.12 or later.
+          - python: '3.11'
+            django: '6.0'
+          - python: '3.11'
+            django: '6.1'
+          # Only Django 6.1 supports Python 3.15.
+          - python: '3.15'
+            django: '5.2'
+          - python: '3.15'
+            django: '6.0'
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install
+        run: python -m pip install "django~=${{ matrix.django }}.0" .
+
+      - name: Test the middleware
+        run: python tests/ajaxmiddleware/manage.py test app
+
+      - name: Test the decorator
+        run: python tests/ajaxdecorator/manage.py test app

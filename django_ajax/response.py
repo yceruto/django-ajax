@@ -1,8 +1,6 @@
 """
 Responses
 """
-from __future__ import unicode_literals
-
 from django.conf import settings
 from django.http import HttpResponse
 
@@ -25,7 +23,7 @@ class JSONResponse(HttpResponse):
         if 'sort_keys' not in kwargs:
             kwargs['sort_keys'] = settings.DEBUG
 
-        super(JSONResponse, self).__init__(
+        super().__init__(
             content=serialize_to_json(data, **kwargs),
             content_type='application/json'
         )
